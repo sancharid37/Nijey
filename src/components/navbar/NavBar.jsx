@@ -1,85 +1,84 @@
 // src/components/navbar/NavBar.jsx
 //
-// Shows different content depending on auth state:
-// - Logged in: "Start a Journey", username, and a Log out button
-// - Logged out: Log in and Sign up links
-// On phones the links live in a drawer that slides in from the right,
-// opened by a menu button (see NavBar.css).
+// Simple shop navbar:
+// - Logged out: Log in + Sign up
+// - Logged in: Log out
+// Shop links (Shop, Add product) get added later, as those pages are built.
 
 import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
 import { useAuth } from "../../context/AuthContext.jsx";
-import "./NavBar.css";
 
 function NavBar() {
-  const { user, userProfile, logout } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const [searchInput, setSearchInput] = useState("");
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const closeMenu = () => setMenuOpen(false);
 
   const handleLogout = async () => {
-    closeMenu();
     await logout();
     navigate("/login");
   };
 
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-    if (!searchInput.trim()) return;
-    closeMenu();
-    navigate(`/search?q=${encodeURIComponent(searchInput.trim())}`);
-  };
-
   return (
-    <nav className="nav">
-      <Link to="/" className="nav-logo" onClick={closeMenu}>Nijey</Link>
+    <nav style={styles.nav}>
+      <Link to="/" style={styles.logo}>Nijey</Link>
 
-      <form onSubmit={handleSearchSubmit} className="nav-search">
-        <input
-          type="text"
-          placeholder="Search journeys..."
-          value={searchInput}
-          onChange={(e) => setSearchInput(e.target.value)}
-          className="nav-search-input"
-        />
-      </form>
-
-      <button
-        type="button"
-        className="nav-menu-button"
-        onClick={() => setMenuOpen((open) => !open)}
-        aria-label="Toggle menu"
-        aria-expanded={menuOpen}
-      >
-        {menuOpen ? "✕" : "☰"}
-      </button>
-
-      <div
-        className={menuOpen ? "nav-backdrop open" : "nav-backdrop"}
-        onClick={closeMenu}
-      />
-
-      <div className={menuOpen ? "nav-links open" : "nav-links"}>
-        <Link to="/discover" className="nav-link" onClick={closeMenu}>Discover</Link>
+      <div style={styles.links}>
         {user ? (
-          <>
-            <Link to="/journey/new" className="nav-link" onClick={closeMenu}>Start a Journey</Link>
-            <Link to={`/${userProfile?.username}`} className="nav-username" onClick={closeMenu}>
-              {userProfile?.username || "..."}
-            </Link>
-            <button onClick={handleLogout} className="nav-logout">Log out</button>
-          </>
+          <button onClick={handleLogout} style={styles.logoutButton}>
+            Log out
+          </button>
         ) : (
           <>
-            <Link to="/login" className="nav-link" onClick={closeMenu}>Log in</Link>
-            <Link to="/signup" className="nav-signup" onClick={closeMenu}>Sign up</Link>
+            <Link to="/login" style={styles.link}>Log in</Link>
+            <Link to="/signup" style={styles.signupLink}>Sign up</Link>
           </>
         )}
       </div>
     </nav>
   );
 }
+
+const styles = {
+  nav: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: "1rem 1.25rem",
+    borderBottom: "1px solid #ECECEC",
+    fontFamily: "Inter, sans-serif",
+  },
+  logo: {
+    fontWeight: 700,
+    fontSize: "1.1rem",
+    color: "#111111",
+    textDecoration: "none",
+  },
+  links: {
+    display: "flex",
+    alignItems: "center",
+    gap: "1rem",
+  },
+  link: {
+    color: "#111111",
+    textDecoration: "none",
+    fontSize: "0.9rem",
+  },
+  signupLink: {
+    color: "#FFFFFF",
+    backgroundColor: "#000000",
+    padding: "0.5rem 1rem",
+    borderRadius: "6px",
+    textDecoration: "none",
+    fontSize: "0.9rem",
+  },
+  logoutButton: {
+    background: "none",
+    border: "1px solid #ECECEC",
+    borderRadius: "6px",
+    padding: "0.5rem 1rem",
+    fontSize: "0.9rem",
+    cursor: "pointer",
+    color: "#111111",
+  },
+};
 
 export default NavBar;
