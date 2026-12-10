@@ -1,3 +1,9 @@
+// src/pages/Signup.jsx
+//
+// Creates a Firebase Auth account, then a tiny matching document in the
+// "users" collection (uid, email, createdAt). After signup, the customer
+// goes straight to the home page.
+
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { doc, setDoc, serverTimestamp } from "firebase/firestore";
@@ -19,31 +25,19 @@ function Signup() {
     setSubmitting(true);
 
     try {
-      // Step 1: create the actual login credential in Firebase Auth.
+      // Step 1: create the login credential in Firebase Auth.
       const userCredential = await signup(email, password);
       const newUser = userCredential.user;
 
-      // Step 2: create a matching document in Firestore's "users" collection.
-      // We use the SAME id (newUser.uid) as the doc id, so it's always
-      // easy to look up "this logged-in user's profile" with one read.
-      // Fields like displayName/bio/discipline start empty — filled in
-      // on the next page (Complete Profile).
+      // Step 2: create a matching document in the "users" collection.
+      // Same id as the Auth uid, so one read finds this user's document.
       await setDoc(doc(db, "users", newUser.uid), {
         uid: newUser.uid,
         email: newUser.email,
-        username: "",
-        displayName: "",
-        photoURL: "",
-        bio: "",
-        discipline: "",
-        followerCount: 0,
-        followingCount: 0,
-        journeyCount: 0,
         createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
       });
 
-      navigate("/complete-profile");
+      navigate("/");
     } catch (err) {
       setError(err.message);
     }
