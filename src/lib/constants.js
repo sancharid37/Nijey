@@ -7,5 +7,5 @@ export const SHOP_NAME = "Nijey";
 export const SHOP_CITY = "Kolkata";
 
 // Replace with your real Instagram handle (no @, no spaces).
-export const INSTAGRAM_HANDLE = "your_handle_here";
+export const INSTAGRAM_HANDLE = "nijeyco";
 export const INSTAGRAM_URL = `https://instagram.com/${INSTAGRAM_HANDLE}`;
