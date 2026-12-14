@@ -18,3 +18,22 @@ button.main-btn:is(:hover,:focus) {
     background: #42423A;
     color: #ffffff;
 }
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .product-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
