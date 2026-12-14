@@ -1,6 +1,6 @@
 // src/components/product/ProductCard/ProductCard.jsx
 //
-// A small, clean product tile: photo, title, then size and price on one line.
+// A small, clean product tile: photo, title, then price and material.
 // Sold items get a "Sold" badge and a dimmed photo.
 
 import { Link } from "react-router-dom";
@@ -24,7 +24,7 @@ function ProductCard({ product }) {
         <h3 className="product-card-title">{product.title}</h3>
         <p className="product-card-meta">
           <span className="product-card-price">₹{product.price}</span>
-          <span className="product-card-size">{product.size}</span>
+          <span className="product-card-size">{product.material}</span>
         </p>
       </div>
     </Link>
