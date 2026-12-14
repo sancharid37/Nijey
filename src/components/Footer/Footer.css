@@ -1,0 +1,45 @@
+.footer {
+  margin-top: 3rem;
+  padding: 2rem 0;
+  border-top: 1px solid #ececec;
+  font-family: Inter, sans-serif;
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  font-family: Manrope, Inter, sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #111111;
+  margin: 0;
+}
+
+.footer-text {
+  font-size: 0.85rem;
+  color: #666666;
+  margin: 0.25rem 0 0;
+}
+
+.footer-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #111111;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+}
+
+.footer-copy {
+  font-size: 0.75rem;
+  color: #666666;
+  margin: 1.5rem 0 0;
+}

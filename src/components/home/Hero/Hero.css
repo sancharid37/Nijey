@@ -1,0 +1,45 @@
+.hero {
+  padding: 3rem 0 2.5rem;
+  border-bottom: 1px solid #ececec;
+  font-family: Inter, sans-serif;
+}
+
+.hero-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #666666;
+  margin: 0 0 0.75rem;
+}
+
+.hero-title {
+  font-family: Manrope, Inter, sans-serif;
+  font-size: 2rem;
+  line-height: 1.15;
+  font-weight: 800;
+  color: #111111;
+  margin: 0;
+  max-width: 14ch;
+}
+
+.hero-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #666666;
+  margin: 1rem 0 0;
+  max-width: 34ch;
+}
+
+.hero-actions {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .hero {
+    padding: 5rem 0 4rem;
+  }
+  .hero-title {
+    font-size: 3rem;
+  }
+}
