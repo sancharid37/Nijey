@@ -2,7 +2,6 @@
 //
 // Bottom of every page: shop name, Instagram link, city, copyright.
 
-
 import Container from "../common/Container/Container.jsx";
 import { SHOP_NAME, SHOP_CITY, INSTAGRAM_HANDLE, INSTAGRAM_URL } from "../../lib/constants.js";
 import "./Footer.css";
@@ -16,7 +15,9 @@ function Footer() {
         <div className="footer-row">
           <div>
             <p className="footer-brand">{SHOP_NAME}</p>
-            <p className="footer-text">Thrifted in {SHOP_CITY}. Shipping across India.</p>
+            <p className="footer-text">
+              Handmade wooden pieces from {SHOP_CITY}. Shipping across India.
+            </p>
           </div>
           <a
             href={INSTAGRAM_URL}
